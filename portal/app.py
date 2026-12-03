@@ -11,7 +11,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.end_headers()
-        self.wfile.write(b"Ministry Administrative Services Portal\n")
+        self.wfile.write(b"Ministry Administrative Services Portal - CR-001 approuve\n")
 
     def log_message(self, format, *args):
         return
