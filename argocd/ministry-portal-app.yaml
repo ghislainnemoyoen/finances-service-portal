@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ministry-portal
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ghislainnemoyoen/finances-service-portal.git
+    targetRevision: lab/helm-demo
+    path: helm/ministry-portal
+    helm:
+      releaseName: ministry-portal
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd-lab
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
